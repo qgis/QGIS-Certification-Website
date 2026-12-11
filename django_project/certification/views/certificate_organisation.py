@@ -311,10 +311,12 @@ def organisation_certificate_pdf_view(request, **kwargs):
     filename = "{}.{}".format(certificate.certificateID, "pdf")
     project_folder = (project.name.lower()).replace(" ", "_")
     pathname = os.path.join(
-        "/home/web/media",
+        settings.MEDIA_ROOT,
         "certificate_organisations/{}/{}".format(project_folder, filename),
     )
-    makepath = "/home/web/media/certificate_organisations/{}/".format(project_folder)
+    makepath = os.path.join(
+        settings.MEDIA_ROOT, "certificate_organisations/{}/".format(project_folder)
+    )
     if not os.path.exists(makepath):
         os.makedirs(makepath)
 
