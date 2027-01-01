@@ -69,7 +69,7 @@ jobs:
         uses: wimpysworld/nothing-but-nix@c2e538c25cea44285bb375cfe0c0527ac905a2c3 # main on 2026-12-08
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           # Authenticated fetches keep the run under the anonymous GitHub API limit.
           extra_nix_config: |
